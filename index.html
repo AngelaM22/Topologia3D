@@ -44,7 +44,7 @@ A:["Punto A: antena Cisco 9124AXE","Fibra de 4 hilos y par DC 2×4 mm² hasta B,
 B:["Gabinete 1 (B)","Switch con SFP y SFP+, servidor (NVR y 9800-CL), ODF de 12 puertos, fuente DC 48 V, UPS y cámara CAM-B. SFP 1G hacia A y SFP+ 10G de troncal hacia E."],
 C:["Punto C: casetas de 2 pisos","Esquina de la troncal, con caja de paso. Las casetas de 2 pisos están pegadas a la pared, y la fibra pasa junto a ellas."],
 D:["Punto D","Giro hacia el almacén, con caja de paso y 10 m de holgura. C–D mide ≈ 32 m y D–E ≈ 45 m."],
-E:["Gabinete 2 (E)","ODF de 24 puertos. Switch de agregación: SFP+ de B, 7 SFP a antenas. Switch PoE+ de 24 puertos: 9 cámaras y 9 antenas de cobre. 2 fuentes DC 48 V de 10 A y UPS."],
+E:["Gabinete 2 (E)","ODF de 24 puertos. Switch de agregación: SFP+ de B, 7 SFP a antenas y 2 SFP a F. Switch PoE+ de 24 puertos: 9 cámaras y 9 antenas de cobre. 2 fuentes DC 48 V de 10 A y UPS."],
 F:["Gabinete 3 (F)","Recibe fibra de 6 hilos (≈ 120 m) con 2 enlaces. 2 mini-switches PoE con SFP (2 y 4 cámaras). Energía 220 V AC desde E con 3×2,5 mm² y UPS pequeña."],
 apf:["Antena por fibra","Fibra de la columna (6 hilos hasta 56 m, 4 hilos hasta 83 m) y par DC 4 mm² con breaker propio en E. SFP rugged, caja de empalme IP65 y protector DC."],
 apc:["Antena por cobre","Cat6 exterior con PoE 802.3bt desde el switch de E. Son las 4 de la fila cercana a E, las 4 de la fila de 27 m y la columna 3 de la fila de 56 m: 9 en total."],
@@ -63,7 +63,7 @@ var g0=new T.Mesh(new T.PlaneGeometry(170,240),new T.MeshLambertMaterial({color:
 var wh=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(100,8,130)),new T.LineBasicMaterial({color:dk?0x8a98aa:0x6b7788}));wh.position.set(45,4,107);sc.add(wh);
 for(var i=0;i<15;i++)box(2+i*6,112,2.2,3,100,0x9aa5b4,.5);
 box(80,5.5,16,9,9,0x8b95a3,1,"cas");box(85,17,9,9,15,0x8b95a3,1,"cas");box(80,5.5,16.6,.4,9.6,0x5f6b7a,1,"cas").position.y=4.5;box(85,17,9.6,.4,15.6,0x5f6b7a,1,"cas").position.y=4.5;
-box(0,0,4,5,3,0x185FA5,1,"A");box(45,0,5,5,3.5,0x185FA5,1,"B");box(45,47,5,5,3.5,0x185FA5,1,"E");
+box(0,0,4,5,3,0x185FA5,1,"A");box(45,0,5,5,3.5,0x185FA5,1,"B");box(45,47,5,5,3.5,0x185FA5,1,"E");box(45,167,5,5,3.5,0x185FA5,1,"F");
 box(90,0,3,3,3,0x185FA5,1,"C");box(90,32,3,3,3,0x185FA5,1,"D");
 function ap(x,z,k){box(x,z,.7,8,.7,0x7b8798,1);ball(x,9,z,1.8,k=="apf"?0x1D9E75:0xD4537E,k)}
 function cm(x,z){box(x,z,.5,5,.5,0x7b8798,1);ball(x,5.6,z,1.3,0x7F77DD,"cam")}
@@ -71,7 +71,7 @@ ball(0,6.5,0,1.8,0x1D9E75,"apf");
 var main=path([[0,0],[45,0],[90,0],[90,32],[45,32],[45,47]],.8,0x378ADD,.55,G.f);
 path([[0,0],[45,0]],1.8,0xEF9F27,.3,G.d);
 
-pulse(main);pulse(main);
+var tr=path([[45,47],[45,167]],.8,0x378ADD,.55,G.f);pulse(main);pulse(main);pulse(tr);pulse(tr);
 var cx=[10,30,55,70];
 cx.forEach(function(x){
 var p=[[45,47],[x,47],[x,143]];var a=path(p,.8,0x378ADD,.45,G.f);path(p,1.8,0xEF9F27,.28,G.d,1);pulse(a);
@@ -80,8 +80,8 @@ ap(x,60,"apc");ap(x,87,"apc");if(x!=55)ap(x,116,"apf");ap(x,143,"apf")});
 path([[55,47],[55,116]],.3,0x888780,.22,G.c,-4.2);ap(55,116,"apc");
 [[35,40],[55,40],[52,53],[58,53],[64,53],[38,53],[32,53],[26,53],[20,53]].forEach(function(q){cm(q[0],q[1]);path([[45,47],q],.3,0x888780,.2,G.c)});
 
-cm(47,-5);path([[45,0],[47,-5]],.3,0x888780,.2,G.c);
-lab("A · AP",0,12,0);lab("B · Gabinete 1",45,7,7);lab("C · Casetas 2 pisos",84,11,4);lab("D",90,6,32);lab("E · Gabinete 2",45,8,47);lab("CAM-B",47,10,-6);
+[20,30,40,50,60,70].forEach(function(x){cm(x,160);path([[45,167],[x,160]],.3,0x888780,.2,G.c)});cm(47,-5);path([[45,0],[47,-5]],.3,0x888780,.2,G.c);
+lab("A · AP",0,12,0);lab("B · Gabinete 1",45,7,7);lab("C · Casetas 2 pisos",84,11,4);lab("D",90,6,32);lab("E · Gabinete 2",45,8,47);lab("F · Gabinete 3",45,8,167);lab("CAM-B",47,10,-6);
 var th=-.5,ph=1,d=270,tg=V(45,90);
 function up(){d=Math.max(40,Math.min(450,d));cam.position.set(tg.x+d*Math.sin(ph)*Math.sin(th),d*Math.cos(ph),tg.z+d*Math.sin(ph)*Math.cos(th));cam.lookAt(tg)}
 function vw(i){var v=[[-.5,1,270,45,90],[-.25,.6,150,50,22],[.5,.9,190,40,115]][i];th=v[0];ph=v[1];d=v[2];tg=V(v[3],v[4])}
